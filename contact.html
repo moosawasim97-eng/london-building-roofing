@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | London Building & Roofing</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: 160px 56px 80px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -5%;
+  width: 600px; height: 600px;
+  border: 1px solid rgba(201,151,58,0.06);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.page-hero-inner { position: relative; z-index: 1; max-width: 680px; }
+.page-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-top: 24px;
+  margin-bottom: 28px;
+}
+.page-hero h1 em { font-style: italic; color: var(--brass); }
+.page-hero p { font-size: 18px; font-weight: 300; color: var(--cream-dim); max-width: 520px; line-height: 1.85; }
+
+/* CONTACT LAYOUT */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  min-height: 80vh;
+  border-bottom: 1px solid var(--border);
+}
+
+/* LEFT PANEL */
+.contact-info {
+  background: var(--navy-mid);
+  padding: 80px 60px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 16px;
+  margin-top: 20px;
+}
+
+.contact-info h2 em { font-style: italic; color: var(--brass); }
+
+.contact-info > p {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.85;
+  margin-bottom: 56px;
+  max-width: 380px;
+}
+
+.contact-items { display: flex; flex-direction: column; gap: 0; }
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.contact-item:first-child { border-top: 1px solid var(--border-soft); }
+
+.contact-item-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(201,151,58,0.1);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-item-icon svg { color: var(--brass); }
+
+.contact-item-body label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 5px;
+}
+
+.contact-item-body a,
+.contact-item-body span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--cream);
+  text-decoration: none;
+  display: block;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.contact-item-body a:hover { color: var(--brass); }
+
+.contact-item-body small {
+  display: block;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* MAP AREA */
+.map-area {
+  margin-top: auto;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.map-area h4 {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  color: var(--brass);
+  margin-bottom: 16px;
+}
+
+.map-placeholder {
+  background: var(--navy-card);
+  border: 1px solid var(--border-soft);
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 20px,
+    rgba(201,151,58,0.025) 20px, rgba(201,151,58,0.025) 21px
+  );
+}
+
+.map-placeholder-text {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.map-placeholder-text p {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* RIGHT PANEL — FORM */
+.contact-form-panel {
+  background: var(--navy);
+  padding: 80px 64px;
+}
+
+.contact-form-panel h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.contact-form-panel > p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 44px;
+  line-height: 1.7;
+}
+
+.form-submit-note {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* SUCCESS STATE */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 48px 32px;
+  background: rgba(201,151,58,0.05);
+  border: 1px solid var(--border);
+  margin-top: 24px;
+}
+
+.form-success h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+
+.form-success p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+
+/* EMERGENCY STRIP */
+.emergency-strip {
+  background: var(--brass);
+  padding: 32px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.emergency-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 30px,
+    rgba(255,255,255,0.03) 30px, rgba(255,255,255,0.03) 31px
+  );
+}
+
+.emergency-text { position: relative; z-index: 1; }
+
+.emergency-text h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 4px;
+}
+
+.emergency-text p {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(11,15,26,0.7);
+}
+
+.emergency-actions { position: relative; z-index: 1; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-navy {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 28px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.btn-navy:hover { background: var(--navy-mid); }
+
+@media (max-width: 1024px) {
+  .page-hero { padding: 140px 28px 72px; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-info { padding: 60px 28px; border-right: none; border-bottom: 1px solid var(--border); }
+  .contact-form-panel { padding: 60px 28px; }
+  .emergency-strip { padding: 28px 28px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-name">London Building & Roofing</div>
+    <div class="nav-brand-sub">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- EMERGENCY STRIP -->
+<div class="emergency-strip" style="margin-top:72px;">
+  <div class="emergency-text">
+    <h4>Emergency? We Are Available 24 Hours.</h4>
+    <p>Storm damage, active leaks, structural failures — call us now for immediate response across all of London.</p>
+  </div>
+  <div class="emergency-actions">
+    <a href="tel:+447551139005" class="btn-navy">Call Now &mdash; +44 7551 139005</a>
+    <a href="https://wa.me/447551139005?text=EMERGENCY%3A%20I%20need%20immediate%20assistance%20with%20a%20roofing%20or%20building%20issue%20in%20London." class="whatsapp-btn" style="width:auto;padding:14px 28px;" target="_blank">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<div class="page-hero" style="margin-top:0; padding-top:80px;">
+  <div class="page-hero-inner">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Get In Touch
+    </div>
+    <h1>Let's Discuss<br>Your <em>Project.</em></h1>
+    <p>Whether you have an emergency repair, a planned project, or simply want to understand what the work might involve — get in touch. We respond to all enquiries the same day, at any hour.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTACT LAYOUT -->
+<div class="contact-layout">
+
+  <!-- INFO PANEL -->
+  <div class="contact-info">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Contact Details
+    </div>
+    <h2>Reach Us<br><em>Directly.</em></h2>
+    <p>No automated systems, no voicemail queues. When you contact us you speak to a real person who knows the trade and can give you a straight answer.</p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.19 12 19.79 19.79 0 011.12 3.4 2 2 0 013.11 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="contact-item-body">
+          <label>Phone &mdash; Available 24/7</label>
+          <a href="tel:+447551139005">+44 7551 139005</a>
+          <small>Call or text at any hour</small>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-item-body">
+          <label>WhatsApp</label>
+          <a href="https://wa.me/447551139005" target="_blank">Message on WhatsApp</a>
+          <small>Fast response via WhatsApp</small>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-item-body">
+          <label>Address</label>
+          <span>Gravel Lane</span>
+          <small>London E1 7AW, United Kingdom</small>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <div class="contact-item-body">
+          <label>Hours</label>
+          <span>Open 24 Hours</span>
+          <small>365 days a year &mdash; including emergencies</small>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="3,11 22,2 13,21 11,13 3,11"/></svg>
+        </div>
+        <div class="contact-item-body">
+          <label>Coverage</label>
+          <span>All of London</span>
+          <small>Residential, commercial &amp; industrial</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-area">
+      <h4>Our Location &mdash; Gravel Lane, E1</h4>
+      <div class="map-placeholder">
+        <div class="map-placeholder-text">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="color:var(--brass);opacity:0.4;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Gravel Lane, E1 7AW</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM PANEL -->
+  <div class="contact-form-panel">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Free Consultation
+    </div>
+    <h3>Request a Quote</h3>
+    <p>Fill in the form below and we will respond the same day with a free, no-obligation assessment.</p>
+
+    <a href="https://wa.me/447551139005?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20building%20or%20roofing%20project%20in%20London." class="whatsapp-btn" target="_blank">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Message Us on WhatsApp
+    </a>
+
+    <div class="or-divider">
+      <span>or complete the form below</span>
+    </div>
+
+    <div id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fname" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="fphone" placeholder="+44 7700 000 000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="femail" placeholder="your@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Service Required</label>
+        <select id="fservice">
+          <option value="">Select a service...</option>
+          <option>Roofing Works</option>
+          <option>Building Works / Extension</option>
+          <option>Emergency Repair</option>
+          <option>Guttering & Drainage</option>
+          <option>Brickwork & Masonry</option>
+          <option>Survey & Inspection</option>
+          <option>Not Sure &mdash; Need Advice</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Property Postcode</label>
+          <input type="text" id="fpostcode" placeholder="e.g. E1 7AW">
+        </div>
+        <div class="form-group">
+          <label>Property Type</label>
+          <select id="fproptype">
+            <option value="">Select...</option>
+            <option>Residential &mdash; House</option>
+            <option>Residential &mdash; Flat</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+            <option>Mixed Use</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Is This Urgent?</label>
+        <select id="furgency">
+          <option value="">Select...</option>
+          <option>Emergency &mdash; Immediate Response Required</option>
+          <option>Within 24 Hours</option>
+          <option>This Week</option>
+          <option>Planned Work &mdash; Flexible Timing</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Project Description</label>
+        <textarea id="fdesc" placeholder="Please describe the work you need in as much detail as you can. Include the roof or building type, approximate area or extent, any previous work carried out, and anything else that might help us prepare an accurate assessment and quote."></textarea>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%;justify-content:center;font-size:11px;" onclick="submitForm()">
+        Submit Enquiry &rarr;
+      </button>
+      <p class="form-submit-note">We respond to all enquiries the same day.</p>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="deco-line"><span></span></div>
+      <h4>Enquiry Received</h4>
+      <p>Thank you for getting in touch. We have received your enquiry and will respond today. For urgent matters please call us directly on <a href="tel:+447551139005" style="color:var(--brass);">+44 7551 139005</a>.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">London Building<br>& Roofing</div>
+      <span class="footer-brand-tag">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</span>
+      <p>East London's trusted building and roofing contractors. Residential, commercial, and industrial works across all of London. Available 24 hours, every day of the year.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Roofing Works</a></li>
+        <li><a href="services.html">Building Works</a></li>
+        <li><a href="services.html">Emergency Repairs</a></li>
+        <li><a href="services.html">Guttering & Drainage</a></li>
+        <li><a href="services.html">Brickwork & Masonry</a></li>
+        <li><a href="services.html">Surveys & Inspections</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        Gravel Lane<br>London E1 7AW<br><br>
+        <a href="tel:+447551139005">+44 7551 139005</a><br><br>
+        Open 24 Hours &mdash; 365 Days
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 London Building & Roofing. All rights reserved.</p>
+    <p>Gravel Lane, London E1 7AW</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+function submitForm() {
+  const btn = event.target;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }, 1500);
+}
+
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initReveal);
+</script>
+</body>
+</html>

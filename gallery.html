@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | London Building & Roofing</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: 160px 56px 100px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -30%; right: -5%;
+  width: 600px; height: 600px;
+  border: 1px solid rgba(201,151,58,0.06);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.page-hero-inner { position: relative; z-index: 1; max-width: 760px; }
+.page-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+.page-hero h1 em { font-style: italic; color: var(--brass); }
+.page-hero p { font-size: 18px; font-weight: 300; color: var(--cream-dim); max-width: 560px; line-height: 1.85; }
+
+/* GALLERY GRID */
+.gallery-section { padding: 80px 56px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border-soft);
+}
+
+.gallery-item {
+  background: var(--navy-card);
+  border: 1px solid var(--border-soft);
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: border-color 0.3s;
+}
+
+.gallery-item:hover { border-color: var(--border); }
+
+/* Art Deco placeholder pattern */
+.gallery-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.gallery-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(201,151,58,0.03) 20px,
+    rgba(201,151,58,0.03) 21px
+  );
+}
+
+.gallery-placeholder-icon {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-placeholder-icon svg {
+  color: var(--brass);
+  opacity: 0.4;
+}
+
+.gallery-item-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 24px;
+  background: linear-gradient(to top, rgba(11,15,26,0.95) 0%, transparent 100%);
+  z-index: 2;
+}
+
+.gallery-item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cream);
+  display: block;
+  line-height: 1.2;
+}
+
+.gallery-item-sub {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--brass);
+  display: block;
+  margin-top: 4px;
+}
+
+/* Featured item */
+.gallery-item.featured { grid-column: span 2; }
+
+/* Categories */
+.gallery-cats {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 48px;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.gallery-cat {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--navy-card);
+  border: none;
+  color: var(--muted);
+  font-family: 'Raleway', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+  text-align: center;
+  border-right: 1px solid var(--border-soft);
+}
+
+.gallery-cat:last-child { border-right: none; }
+.gallery-cat:hover { background: var(--navy-light); color: var(--cream-dim); }
+.gallery-cat.active { background: var(--brass); color: var(--navy); }
+
+/* PHOTO CTA */
+.photo-cta {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  padding: 72px 64px;
+  margin-top: 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 400px; height: 400px;
+  border: 1px solid rgba(201,151,58,0.05);
+  pointer-events: none;
+}
+
+.photo-cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin: 16px 0;
+}
+
+.photo-cta h2 em { font-style: italic; color: var(--brass); }
+
+.photo-cta p {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 500px;
+  margin: 0 auto 40px;
+  line-height: 1.85;
+}
+
+@media (max-width: 1024px) {
+  .page-hero { padding: 140px 28px 72px; }
+  .gallery-section { padding: 56px 28px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item.featured { grid-column: span 1; }
+  .gallery-cats { flex-wrap: wrap; }
+  .gallery-cat { flex: none; width: 50%; }
+  .photo-cta { padding: 56px 28px; }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-name">London Building & Roofing</div>
+    <div class="nav-brand-sub">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Our Work
+    </div>
+    <h1>Project <em>Gallery</em></h1>
+    <p>Thirty years of projects across London. From emergency repairs to full building works — every job completed to the same uncompromising standard. Real work, real results.</p>
+  </div>
+</div>
+
+<section class="gallery-section">
+
+  <!-- Category filter -->
+  <div class="gallery-cats">
+    <button class="gallery-cat active">All Projects</button>
+    <button class="gallery-cat">Roofing</button>
+    <button class="gallery-cat">Building Works</button>
+    <button class="gallery-cat">Brickwork</button>
+    <button class="gallery-cat">Emergency</button>
+    <button class="gallery-cat">Guttering</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item featured reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Complete Flat Roof System</span>
+        <span class="gallery-item-sub">EPDM Rubber &mdash; London E1 &mdash; 2024</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Chimney Stack Rebuild</span>
+        <span class="gallery-item-sub">Brickwork &mdash; London E2 &mdash; 2024</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Victorian Pitched Roof</span>
+        <span class="gallery-item-sub">Slate Re-Roof &mdash; London N1 &mdash; 2024</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Rear Kitchen Extension</span>
+        <span class="gallery-item-sub">Building Works &mdash; London E3 &mdash; 2024</span>
+      </div>
+    </div>
+
+    <div class="gallery-item featured reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Full Guttering System Replacement</span>
+        <span class="gallery-item-sub">Cast Iron &mdash; London EC1 &mdash; 2024</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Lime Mortar Repointing</span>
+        <span class="gallery-item-sub">Victorian Terrace &mdash; London SE1 &mdash; 2023</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Emergency Storm Repair</span>
+        <span class="gallery-item-sub">24hr Response &mdash; London E8 &mdash; 2023</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Commercial Roof Survey</span>
+        <span class="gallery-item-sub">Drone Inspection &mdash; London EC2 &mdash; 2023</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item-label">
+        <span class="gallery-item-title">Loft Conversion & Dormer</span>
+        <span class="gallery-item-sub">Building Works &mdash; London E1 &mdash; 2023</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Photo CTA -->
+  <div class="photo-cta reveal">
+    <div class="label" style="display:flex;align-items:center;justify-content:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Add Your Photos
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+    </div>
+    <h2>Your Work.<br><em>Your Gallery.</em></h2>
+    <p>Send us photos of your completed projects and we will add them here — showcasing the quality of your work to every visitor who finds this site.</p>
+    <a href="contact.html" class="btn btn-gold" style="margin:0 auto;">Get in Touch</a>
+  </div>
+
+</section>
+
+<div class="cta-banner" style="background:var(--navy-mid);">
+  <div class="cta-text">
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Start Your Project
+    </div>
+    <h2>Seen Enough?<br><em>Let's Talk.</em></h2>
+  </div>
+  <div class="cta-actions">
+    <a href="contact.html" class="btn btn-gold">Request a Free Quote</a>
+    <a href="tel:+447551139005" class="btn btn-ghost">+44 7551 139005</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">London Building<br>& Roofing</div>
+      <span class="footer-brand-tag">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</span>
+      <p>East London's trusted building and roofing contractors. Residential, commercial, and industrial works across all of London.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Roofing Works</a></li>
+        <li><a href="services.html">Building Works</a></li>
+        <li><a href="services.html">Emergency Repairs</a></li>
+        <li><a href="services.html">Guttering & Drainage</a></li>
+        <li><a href="services.html">Brickwork & Masonry</a></li>
+        <li><a href="services.html">Surveys & Inspections</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        Gravel Lane<br>London E1 7AW<br><br>
+        <a href="tel:+447551139005">+44 7551 139005</a><br><br>
+        Open 24 Hours &mdash; 365 Days
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 London Building & Roofing. All rights reserved.</p>
+    <p>Gravel Lane, London E1 7AW</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+// Category filter
+document.querySelectorAll('.gallery-cat').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initReveal);
+</script>
+</body>
+</html>

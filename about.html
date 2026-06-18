@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | London Building & Roofing</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: 160px 56px 100px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  border: 1px solid rgba(201,151,58,0.06);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: 8%;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(201,151,58,0.04);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.page-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 128px);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-top: 24px;
+  margin-bottom: 36px;
+}
+
+.page-hero h1 em { font-style: italic; color: var(--brass); }
+
+.page-hero p {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 560px;
+  line-height: 1.85;
+}
+
+/* STORY SECTION */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-text {
+  padding: 100px 64px;
+  border-right: 1px solid var(--border);
+}
+
+.story-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+
+.story-text h2 em { font-style: italic; color: var(--brass); }
+
+.story-text p {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.story-sidebar {
+  padding: 100px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sidebar-block {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.sidebar-block:first-child { padding-top: 0; }
+.sidebar-block:last-child { border-bottom: none; }
+
+.sidebar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.sidebar-num em { font-style: normal; color: var(--brass); }
+
+.sidebar-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+.sidebar-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* VALUES */
+.values-section {
+  background: var(--navy-mid);
+  border-bottom: 1px solid var(--border);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-soft);
+  margin-top: 64px;
+}
+
+.value-card {
+  background: var(--navy-card);
+  padding: 52px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brass-dark), var(--brass), var(--brass-dark));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.value-card:hover::before { transform: scaleX(1); }
+
+.value-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 300;
+  color: var(--brass);
+  opacity: 0.1;
+  line-height: 1;
+  margin-bottom: -10px;
+}
+
+.value-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.value-card p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.85;
+}
+
+/* WHY CHOOSE US */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border-soft);
+  margin-top: 64px;
+}
+
+.why-item {
+  background: var(--navy-card);
+  padding: 48px 44px;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.why-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--brass);
+  opacity: 0.4;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 48px;
+}
+
+.why-content h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.why-content p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+
+@media (max-width: 1024px) {
+  .page-hero { padding: 140px 28px 72px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-text { padding: 72px 28px; border-right: none; border-bottom: 1px solid var(--border); }
+  .story-sidebar { padding: 60px 28px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-name">London Building & Roofing</div>
+    <div class="nav-brand-sub">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Our Story
+    </div>
+    <h1>30 Years.<br>One <em>Standard.</em><br>Excellence.</h1>
+    <p>Founded in East London and still operating from the same streets. Three decades of building and roofing work, an unbroken 5.0 star record, and a team that takes genuine pride in every single job.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story-grid">
+  <div class="story-text">
+    <div class="label" style="display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      How We Started
+    </div>
+    <h2>Built on Reputation,<br><em>Not Advertising</em></h2>
+    <p>London Building & Roofing has been operating in East London for over three decades. We were founded on a straightforward principle — do exceptional work, price it honestly, and let the quality speak for itself. That principle has not changed since our first job, and it will not change on our next one.</p>
+    <p>Based at Gravel Lane in E1, we have spent thirty years working on London's buildings — from Victorian terraces in Hackney and Bethnal Green to commercial properties across the City. We have encountered every kind of roofing and building challenge this city produces, and we know how to solve them properly.</p>
+
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-top:48px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Residential & Commercial
+    </div>
+    <h2>Every Type of<br><em>Property. Every Scale.</em></h2>
+    <p>Our work spans residential and commercial properties of every type and age. We have re-roofed Victorian terraces, installed flat roofing systems on modern commercial blocks, carried out structural repairs on Edwardian conversions, and handled emergency callouts on everything from single houses to multi-storey buildings across London.</p>
+    <p>That breadth of experience means we handle unusual situations, complex materials, and tight constraints that a less experienced contractor would walk away from. We do not decline difficult jobs. We are built for them.</p>
+
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-top:48px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Our Team
+    </div>
+    <h2>People Who Take<br><em>Pride in Their Craft</em></h2>
+    <p>Every member of our team has been trained in the trade and has years of hands-on experience working on London buildings. We invest in our people and in keeping our methods and materials current. The result is a team that works efficiently, communicates clearly, and takes genuine pride in what they leave behind.</p>
+    <p>You will not speak to a salesperson when you contact us. You will reach someone who understands the work, can advise you honestly, and will tell you exactly what a job needs — even if that answer is less work than you expected.</p>
+  </div>
+
+  <div class="story-sidebar">
+    <div class="sidebar-block reveal">
+      <div class="sidebar-num">30<em>+</em></div>
+      <span class="sidebar-label">Years in Operation</span>
+      <p class="sidebar-desc">Founded in East London and still based here. Three decades of continuous trading and a record of quality work that has never been broken.</p>
+    </div>
+    <div class="sidebar-block reveal">
+      <div class="sidebar-num">5<em>.0</em></div>
+      <span class="sidebar-label">Google Star Rating</span>
+      <p class="sidebar-desc">Every review reflects a completed job we are proud of. Our rating is a direct measure of how we treat every client and every project, regardless of size.</p>
+    </div>
+    <div class="sidebar-block reveal">
+      <div class="sidebar-num">24<em>/7</em></div>
+      <span class="sidebar-label">Availability</span>
+      <p class="sidebar-desc">Open around the clock, every day of the year. Emergency roofing and building repairs demand fast response — we are available at any hour when it matters most.</p>
+    </div>
+    <div class="sidebar-block reveal">
+      <div class="sidebar-num">E<em>1</em></div>
+      <span class="sidebar-label">Based in East London</span>
+      <p class="sidebar-desc">Gravel Lane, E1. Genuinely local, with deep knowledge of East London's housing stock, planning requirements, and the right materials for every era of building.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="section values-section">
+  <div class="section-header">
+    <div class="label"><span>What Drives Us</span></div>
+    <h2>Our Core <em>Values</em></h2>
+    <p>Three principles that have guided every job we have taken on for thirty years.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-num">01</div>
+      <h3>Expertise</h3>
+      <p>Thirty years of hands-on experience across every type of roofing and building work London produces. We have the technical knowledge and practical capability to handle work that other contractors decline. Complex structural problems, heritage materials, and awkward access are our speciality — not our exception.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <div class="value-num">02</div>
+      <h3>Integrity</h3>
+      <p>We tell you exactly what a job requires — not what produces the largest invoice. Our assessments are honest and our quotes are accurate. If a repair is all you need, that is all we will recommend. Our long-term reputation matters far more to us than any single job's margin.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <div class="value-num">03</div>
+      <h3>Reliability</h3>
+      <p>We arrive when we say we will, finish on the schedule we commit to, and answer the phone. These ought to be baseline expectations of any contractor. In our experience they are less common than they should be. We take them seriously on every job — from a gutter repair to a full building project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <div class="section-header">
+    <div class="label"><span>Why London Chooses Us</span></div>
+    <h2>The London Building<br><em>&amp; Roofing Difference</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">1</div>
+      <div class="why-content">
+        <h4>You Speak Directly to the People Doing the Work</h4>
+        <p>No call centres, no project coordinators who have never been on a roof. When you ring us, you speak to someone who knows the trade, understands your problem, and can give you a straight answer on what needs to be done and what it will cost.</p>
+      </div>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <div class="why-num">2</div>
+      <div class="why-content">
+        <h4>Genuine Local Knowledge of London Buildings</h4>
+        <p>Based in E1, we have spent thirty years working on London's specific building stock — the Victorian terraces of Hackney, the flat-roof extensions of Tower Hamlets, the listed buildings of the City. That local knowledge shapes every assessment and every material decision we make.</p>
+      </div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">3</div>
+      <div class="why-content">
+        <h4>5.0 Stars Across Every Google Review</h4>
+        <p>Our 5.0 rating on Google is not the result of a single good run. It reflects a consistent standard of work and client communication across every project we have taken on. Each review is a real job, a real client, and a real outcome we stand behind.</p>
+      </div>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <div class="why-num">4</div>
+      <div class="why-content">
+        <h4>Available at Any Hour for Emergency Work</h4>
+        <p>A roof failure at 2am is not a problem you can schedule for next Tuesday. We operate 24 hours a day, 365 days a year, with a genuine rapid response to emergency callouts across all of London. One call and we are moving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner" style="background:var(--navy-mid);">
+  <div class="cta-text">
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Work With Us
+    </div>
+    <h2>Let's Discuss<br>Your <em>Project.</em></h2>
+  </div>
+  <div class="cta-actions">
+    <a href="contact.html" class="btn btn-gold">Get a Free Quote</a>
+    <a href="services.html" class="btn btn-ghost">View Our Services</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">London Building<br>& Roofing</div>
+      <span class="footer-brand-tag">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</span>
+      <p>East London's trusted building and roofing contractors. Residential, commercial, and industrial works across all of London.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Roofing Works</a></li>
+        <li><a href="services.html">Building Works</a></li>
+        <li><a href="services.html">Emergency Repairs</a></li>
+        <li><a href="services.html">Guttering & Drainage</a></li>
+        <li><a href="services.html">Brickwork & Masonry</a></li>
+        <li><a href="services.html">Surveys & Inspections</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        Gravel Lane<br>London E1 7AW<br><br>
+        <a href="tel:+447551139005">+44 7551 139005</a><br><br>
+        Open 24 Hours &mdash; 365 Days
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 London Building & Roofing. All rights reserved.</p>
+    <p>Gravel Lane, London E1 7AW</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initReveal);
+</script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Building & Roofing | Est. 30+ Years | East London</title>
+<meta name="description" content="London's trusted building and roofing contractors. 30+ years of experience across East London. Available 24 hours. Based in Gravel Lane, E1.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding-top: 72px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+/* Art Deco geometric background */
+.hero-geo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-geo::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  border: 1px solid rgba(201,151,58,0.08);
+  transform: rotate(45deg);
+}
+
+.hero-geo::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(201,151,58,0.05);
+  transform: rotate(45deg);
+}
+
+.hero-geo-inner {
+  position: absolute;
+  top: 5%;
+  right: 12%;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(201,151,58,0.06);
+  transform: rotate(45deg);
+}
+
+/* Diagonal gradient sweep */
+.hero-sweep {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(201,151,58,0.04) 0%, transparent 70%),
+    linear-gradient(160deg, var(--navy) 0%, #0d1525 50%, #0a1020 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 56px 100px;
+  max-width: 900px;
+  animation: fadeUp 1s ease both;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.hero-eyebrow-line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass));
+}
+
+.hero-eyebrow span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(72px, 11vw, 148px);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 44px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--brass);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 480px;
+  line-height: 1.85;
+  margin-bottom: 56px;
+}
+
+.hero-sub strong { color: var(--cream); font-weight: 500; }
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Floating stats panel */
+.hero-stats {
+  position: absolute;
+  right: 56px;
+  bottom: 100px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  background: rgba(11,15,26,0.85);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 1.4s ease both;
+}
+
+.hero-stat {
+  padding: 28px 36px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: right;
+}
+
+.hero-stat:last-child { border-bottom: none; }
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.hero-stat-num em {
+  font-style: normal;
+  color: var(--brass);
+}
+
+.hero-stat-label {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Horizontal rule with diamond */
+.hero-rule {
+  position: absolute;
+  bottom: 72px;
+  left: 56px;
+  right: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass-dark), rgba(201,151,58,0.2));
+  animation: lineGrow 1.5s ease 0.5s both;
+  transform-origin: left;
+}
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0 56px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.trust-item {
+  flex: 1;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-right: 1px solid var(--border-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.trust-item:last-child { border-right: none; }
+.trust-item:hover { color: var(--cream-dim); }
+
+.trust-item .deco-diamond { opacity: 0.6; }
+
+/* ── SERVICES ── */
+.services-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.service-card {
+  background: var(--navy-card);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover { background: var(--navy-light); }
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--brass);
+  opacity: 0.1;
+  line-height: 1;
+  margin-bottom: -16px;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.service-card p {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+
+/* ── FEATURE STRIP ── */
+.feature-strip {
+  background: linear-gradient(135deg, var(--brass-dark) 0%, var(--brass) 50%, var(--brass-dark) 100%);
+  padding: 72px 56px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(255,255,255,0.02) 30px,
+    rgba(255,255,255,0.02) 31px
+  );
+}
+
+.feature-item { position: relative; z-index: 1; }
+
+.feature-item h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant: none;
+  margin-bottom: 10px;
+}
+
+.feature-item p {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(11,15,26,0.7);
+  line-height: 1.75;
+}
+
+/* ── ABOUT PREVIEW ── */
+.about-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-preview-text {
+  padding: 100px 64px;
+  border-right: 1px solid var(--border);
+}
+
+.about-preview-text p {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about-preview-stats {
+  padding: 80px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-soft);
+  align-content: start;
+}
+
+.about-stat {
+  background: var(--navy-card);
+  padding: 40px 32px;
+}
+
+.about-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.about-stat-num em { color: var(--brass); font-style: normal; }
+
+.about-stat-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+  display: block;
+}
+
+.about-stat-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+/* ── REVIEWS ── */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-soft);
+  border: 1px solid var(--border-soft);
+  margin-top: 64px;
+}
+
+.review-card {
+  background: var(--navy-card);
+  padding: 44px 36px;
+  position: relative;
+}
+
+.review-quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  line-height: 0.7;
+  color: var(--brass);
+  opacity: 0.08;
+  margin-bottom: -20px;
+  display: block;
+  font-weight: 300;
+}
+
+.stars {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--brass);
+  margin-bottom: 20px;
+}
+
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream-dim);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.review-name {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.review-source {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+  padding: 100px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(201,151,58,0.05);
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(201,151,58,0.04);
+}
+
+.cta-text { position: relative; z-index: 1; }
+
+.cta-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--cream);
+}
+
+.cta-text h2 em { font-style: italic; color: var(--brass); }
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 1024px) {
+  .hero-content { padding: 0 28px 80px; }
+  .hero-stats { display: none; }
+  .hero-rule { display: none; }
+  .trust-bar { padding: 0 28px; flex-wrap: wrap; }
+  .trust-item { flex: none; width: 50%; border-right: none; border-bottom: 1px solid var(--border-soft); }
+  .services-intro { grid-template-columns: 1fr; gap: 36px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .feature-strip { grid-template-columns: 1fr 1fr; padding: 56px 28px; }
+  .about-preview { grid-template-columns: 1fr; }
+  .about-preview-text { padding: 60px 28px; border-right: none; border-bottom: 1px solid var(--border); }
+  .about-preview-stats { padding: 40px 28px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .cta-banner { padding: 72px 28px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-name">London Building & Roofing</div>
+    <div class="nav-brand-sub">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sweep"></div>
+  <div class="hero-geo">
+    <div class="hero-geo-inner"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>East London &nbsp;&middot;&nbsp; Est. 30+ Years &nbsp;&middot;&nbsp; Open 24 Hours</span>
+    </div>
+    <h1>Built<br>to <em>Last.</em><br>Roofed<br>to Protect.</h1>
+    <p class="hero-sub">London's most trusted building and roofing contractors. <strong>Three decades of craft.</strong> Every project — from emergency repairs to full structural works — delivered without compromise.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-gold">Request a Free Quote</a>
+      <a href="tel:+447551139005" class="btn btn-ghost">+44 7551 139005</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">30<em>+</em></div>
+      <div class="hero-stat-label">Years Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5<em>.0</em></div>
+      <div class="hero-stat-label">Google Rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">24<em>/7</em></div>
+      <div class="hero-stat-label">Availability</div>
+    </div>
+  </div>
+  <div class="hero-rule"></div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="deco-diamond"></div>Fully Insured</div>
+  <div class="trust-item"><div class="deco-diamond"></div>24/7 Emergency Response</div>
+  <div class="trust-item"><div class="deco-diamond"></div>30 Years in East London</div>
+  <div class="trust-item"><div class="deco-diamond"></div>5.0 Stars on Google</div>
+  <div class="trust-item"><div class="deco-diamond"></div>All of London Covered</div>
+  <div class="trust-item"><div class="deco-diamond"></div>No Job Too Complex</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section">
+  <div class="services-intro">
+    <div class="section-header" style="margin-bottom:0;">
+      <div class="label">
+        <span>What We Do</span>
+      </div>
+      <h2>Core <em>Services</em></h2>
+    </div>
+    <p class="body-lg">Three decades of building and roofing work across London. Every service carried out by our own experienced team — no subcontracting, no shortcuts.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Roofing Works</h3>
+      <p>Complete roofing solutions for residential and commercial properties. Flat roofs, pitched roofs, EPDM, GRP fibreglass, felt systems, slate, and tile. From single repairs to full re-roofing projects — delivered with quality materials and a written guarantee.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <h3>Building Works</h3>
+      <p>Extensions, loft conversions, structural repairs, refurbishments, and new builds. We manage the full project — structure, brickwork, roofing, and finishing — with a single accountable team from start to completion.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <h3>Emergency Repairs</h3>
+      <p>Available around the clock, every day of the year. Storm damage, sudden leaks, structural failures — we respond fast to protect your property and prevent further deterioration. One call gets us moving.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>Guttering & Drainage</h3>
+      <p>Installation, repair, and full replacement of gutters, downpipes, soffits, and fascias in uPVC, cast iron, and aluminium. Period-appropriate materials sourced for heritage properties. Underground drainage clearance and soakaway installation also carried out.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <h3>Brickwork & Masonry</h3>
+      <p>Repointing, brick replacement, chimney stack rebuilds, and parapet wall repairs across London's diverse building stock. Lime mortar repointing for Victorian and Edwardian properties carried out to current conservation standards.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <h3>Surveys & Inspections</h3>
+      <p>Detailed roof and structural surveys with written reports for buyers, landlords, managing agents, and developers. Suitable for property transactions and insurance claims. Drone inspection available for difficult-access roofs.</p>
+    </div>
+  </div>
+  <div style="margin-top:48px;">
+    <a href="services.html" class="btn btn-ghost-gold">View All Services</a>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-diamond">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- FEATURE STRIP -->
+<div class="feature-strip">
+  <div class="feature-item reveal">
+    <h4>No Job Too Complex</h4>
+    <p>Three decades of experience means we have solved every building and roofing challenge London produces. Complexity is our speciality, not our obstacle.</p>
+  </div>
+  <div class="feature-item reveal reveal-delay-1">
+    <h4>Honest Pricing</h4>
+    <p>Clear, itemised quotes with no hidden costs. We tell you exactly what a job requires and why. If a repair is all that is needed, that is all we will recommend.</p>
+  </div>
+  <div class="feature-item reveal reveal-delay-2">
+    <h4>24 Hour Availability</h4>
+    <p>Roofing emergencies do not respect business hours. We operate around the clock, every day of the year. One call is all it takes to get us on site.</p>
+  </div>
+  <div class="feature-item reveal reveal-delay-3">
+    <h4>All of London</h4>
+    <p>Based in E1, we work across every part of London — domestic, residential, commercial, and industrial. No postcode is too far.</p>
+  </div>
+</div>
+
+<!-- ABOUT PREVIEW -->
+<div class="about-preview">
+  <div class="about-preview-text">
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Our Story
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,68px);font-weight:600;line-height:0.95;color:var(--cream);margin-bottom:32px;">Built on Reputation,<br><em style="font-style:italic;color:var(--brass);">Not Advertising.</em></h2>
+    <p>We have been operating in East London for over three decades. Our reputation was built the old-fashioned way — by doing exceptional work, pricing it honestly, and turning up when we say we will. No call centres. No subcontractors. Just experienced craftsmen who take pride in what they build.</p>
+    <p>Based at Gravel Lane in E1, we know London's housing stock inside out. Victorian terraces, flat-roof extensions, listed buildings, commercial properties — 30 years of working on the city means we have seen it all and know how to handle it.</p>
+    <a href="about.html" class="btn btn-ghost-gold" style="margin-top:12px;">Our Full Story</a>
+  </div>
+  <div class="about-preview-stats">
+    <div class="about-stat reveal">
+      <div class="about-stat-num">30<em>+</em></div>
+      <span class="about-stat-label">Years Operating</span>
+      <p class="about-stat-desc">Founded and still based in East London. An unbroken record of quality work.</p>
+    </div>
+    <div class="about-stat reveal reveal-delay-1">
+      <div class="about-stat-num">5<em>.0</em></div>
+      <span class="about-stat-label">Google Rating</span>
+      <p class="about-stat-desc">Every review reflects a completed job we are proud of.</p>
+    </div>
+    <div class="about-stat reveal reveal-delay-2">
+      <div class="about-stat-num">24<em>/7</em></div>
+      <span class="about-stat-label">Availability</span>
+      <p class="about-stat-desc">Open around the clock, every day of the year.</p>
+    </div>
+    <div class="about-stat reveal reveal-delay-3">
+      <div class="about-stat-num">E<em>1</em></div>
+      <span class="about-stat-label">Based In</span>
+      <p class="about-stat-desc">Gravel Lane, E1. Genuinely local to East London.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="section" style="background:var(--navy-mid);">
+  <div class="section-header">
+    <div class="label"><span>Google Reviews</span></div>
+    <h2>What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <span class="review-quote-mark">&ldquo;</span>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">With over 30 years of experience in the building and roofing service industry, they have the skills and expertise to handle any project, no matter how complex. Used them for a full roof replacement and the finish was exceptional. Professional, clean, and the price matched the quote exactly.</p>
+      <div class="review-name">D. Harrison</div>
+      <span class="review-source">Google Review &mdash; 5.0 Stars &mdash; London E2</span>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <span class="review-quote-mark">&ldquo;</span>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">Called them at 11pm after storm damage to our flat roof. They were on site by 7am and had it weatherproofed within two hours. Full permanent repair was completed that week. The response time and quality of work were both genuinely outstanding.</p>
+      <div class="review-name">P. Okafor</div>
+      <span class="review-source">Google Review &mdash; 5.0 Stars &mdash; London E8</span>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <span class="review-quote-mark">&ldquo;</span>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">Hired them for a rear extension and full roof overhaul on our Victorian terrace. Punctual every day, excellent communication throughout, and the brickwork and roofing standard was first class. Exactly what you want from a contractor. Would not hesitate to recommend.</p>
+      <div class="review-name">T. Blackwood</div>
+      <span class="review-source">Google Review &mdash; 5.0 Stars &mdash; London N1</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-text">
+    <div class="label" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <span style="display:block;width:28px;height:1px;background:var(--brass);"></span>
+      Get Started
+    </div>
+    <h2>Ready to Start<br>Your <em>Project?</em></h2>
+  </div>
+  <div class="cta-actions">
+    <a href="contact.html" class="btn btn-gold">Get a Free Quote</a>
+    <a href="tel:+447551139005" class="btn btn-ghost">Call +44 7551 139005</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">London Building<br>& Roofing</div>
+      <span class="footer-brand-tag">Est. 30+ Years &nbsp;&middot;&nbsp; Gravel Lane, E1</span>
+      <p>East London's trusted building and roofing contractors. Residential, commercial, and industrial works across all of London. Available 24 hours, every day of the year.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Roofing Works</a></li>
+        <li><a href="services.html">Building Works</a></li>
+        <li><a href="services.html">Emergency Repairs</a></li>
+        <li><a href="services.html">Guttering & Drainage</a></li>
+        <li><a href="services.html">Brickwork & Masonry</a></li>
+        <li><a href="services.html">Surveys & Inspections</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        Gravel Lane<br>
+        London E1 7AW<br><br>
+        <a href="tel:+447551139005">+44 7551 139005</a><br><br>
+        Open 24 Hours<br>365 Days a Year
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 London Building & Roofing. All rights reserved.</p>
+    <p>Gravel Lane, London E1 7AW</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', initReveal);
+</script>
+</body>
+</html>
